@@ -21,6 +21,6 @@ resource "terraform_data" "notify_bucket" {
 
   provisioner "local-exec" {
     when    = create
-    command = "py -3.12 \"${local.notify_script}\" --service S3 --name \"${module.bucket.bucket_id}\" --arn \"${module.bucket.bucket_arn}\" --region \"${var.aws_region}\""
+    command = "py -3.12 ../../scripts/notify.py --service S3 --name \"${module.bucket.bucket_id}\" --arn \"${module.bucket.bucket_arn}\" --region \"${var.aws_region}\""
   }
 }

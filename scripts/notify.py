@@ -7,6 +7,7 @@ import argparse
 import os
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 from dotenv import load_dotenv
 
@@ -45,8 +46,8 @@ def main() -> int:
     )
 
     url = (
-        f"mailtos://{smtp_user}:{smtp_password}@smtp.gmail.com:465"
-        f"/?to={recipient}&from={smtp_user}&format=html"
+        f"mailtos://{quote(smtp_user, safe='')}:{quote(smtp_password, safe='')}@smtp.gmail.com:465"
+        f"/?to={quote(recipient, safe='')}&from={quote(smtp_user, safe='')}&format=html&mode=ssl"
     )
 
     app = apprise.Apprise()
