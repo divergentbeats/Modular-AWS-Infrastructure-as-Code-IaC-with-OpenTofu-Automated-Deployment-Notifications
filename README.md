@@ -1,4 +1,4 @@
-# devops-lab-opentofu
+# Deployment of S3 and lambda function using opentofu, with automated email notification
 
 Personal OpenTofu labs for real AWS (S3 and Lambda). Uses the `lab-personal` AWS CLI profile so your default or internship credentials stay untouched. After each lab creates its main resource, `terraform_data` runs `scripts/notify.py` to email you via Gmail SMTP (Apprise).
 
