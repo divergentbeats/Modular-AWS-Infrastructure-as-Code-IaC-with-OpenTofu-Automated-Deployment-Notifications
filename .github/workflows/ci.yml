@@ -1,0 +1,42 @@
+name: OpenTofu CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup OpenTofu
+        uses: opentofu/setup-opentofu@v1
+
+      - name: Check OpenTofu formatting
+        run: tofu fmt -check -recursive
+
+      - name: Validate lab1-s3
+        working-directory: labs/lab1-s3
+        run: |
+          tofu init -backend=false
+          tofu validate
+
+      - name: Validate lab2-lambda
+        working-directory: labs/lab2-lambda
+        run: |
+          tofu init -backend=false
+          tofu validate
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check Python syntax
+        run: |
+          python -m py_compile scripts/notify.py
+          python -m py_compile modules/lambda-function/src/handler.py

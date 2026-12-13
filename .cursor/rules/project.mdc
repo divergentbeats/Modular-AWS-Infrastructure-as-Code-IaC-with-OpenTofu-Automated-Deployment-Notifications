@@ -1,0 +1,11 @@
+---
+alwaysApply: true
+---
+
+# devops-lab-opentofu project rules
+
+- Write and modify files strictly inside `~/devops-lab-opentofu` only—treat `netraom-iac-academy` as read-only reference.
+- No Docker, containers, or LocalStack—target real AWS using OpenTofu (`tofu`).
+- Always authenticate AWS using a named profile (`profile = "lab-personal"` via `var.aws_profile`) so default/internship AWS credentials remain untouched.
+- Use Apprise (`scripts/notify.py`) via `terraform_data` `local-exec` to send email notifications after each resource is created.
+- Load `SMTP_USER`, `SMTP_APP_PASSWORD`, and `RECIPIENT_EMAIL` from the root `.env` file only.
