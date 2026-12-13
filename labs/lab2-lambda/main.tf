@@ -25,6 +25,6 @@ resource "terraform_data" "notify_lambda" {
 
   provisioner "local-exec" {
     when    = create
-    command = "python \"${local.notify_script}\" --service Lambda --name \"${module.function.function_name}\" --arn \"${module.function.function_arn}\" --region \"${var.aws_region}\""
+    command = "py -3.12 \"${local.notify_script}\" --service Lambda --name \"${module.function.function_name}\" --arn \"${module.function.function_arn}\" --region \"${var.aws_region}\""
   }
 }
